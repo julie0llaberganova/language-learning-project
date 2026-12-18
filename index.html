@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Lug‘at — til o‘rganish</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📖 Lug‘at<small>ko‘p tilli lug‘at va AI o‘qituvchi</small></h1>
+  <div style="display:flex;gap:8px"><button id="kb" aria-label="API kalit">🔑</button><button id="th" aria-label="Rejimni almashtirish">🌙 Tungi</button></div>
+</header>
+<div class="hero"><h2>Dunyo tillarini birga o‘rganing</h2><p>10 ta til, aniq lug‘at va sizga o‘rgatadigan AI o‘qituvchi — bir joyda.</p>
+<div class="fl" aria-hidden="true"><span>🇬🇧</span><span>🇪🇸</span><span>🇮🇹</span><span>🇷🇺</span><span>🇺🇿</span><span>🇫🇷</span><span>🇵🇹</span><span>🇯🇵</span><span>🇰🇷</span><span>🇨🇳</span></div></div>
+
+<div class="card">
+  <div class="row">
+    <div><label for="from">Qaysi tildan</label><select id="from"></select></div>
+    <button class="sw" id="swap" aria-label="Almashtirish">⇄</button>
+    <div><label for="to">Qaysi tilga</label><select id="to"></select></div>
+    <div><label for="lvl">Daraja</label>
+      <select id="lvl"><option>A1</option><option>A2</option><option selected>B1</option><option>B2</option><option>C1</option></select></div>
+  </div>
+</div>
+
+<div class="card" id="keybox"><label for="kin">Anthropic API kalitingiz (faqat sizning brauzeringizda saqlanadi)</label>
+<div class="row"><div style="flex:3"><input id="kin" type="password" placeholder="sk-ant-..." autocomplete="off"></div><button class="p sw" id="ksave">Saqlash</button><button class="sw" id="kdel">O‘chirish</button></div>
+<p class="mute" style="margin:8px 0 0;font-size:.85rem">Kalitni console.anthropic.com saytidan oling. Boshqa hech kimga bermang.</p></div>
+<nav role="tablist">
+  <button class="on" data-t="dict">Lug‘at</button>
+  <button data-t="tutor">AI o‘qituvchi</button>
+  <button data-t="mine">So‘zlarim <span id="cnt"></span></button>
+</nav>
+
+<section id="dict">
+  <div class="card">
+    <label for="q">So‘z yoki ibora</label>
+    <div class="row"><div style="flex:3"><input id="q" placeholder="Masalan: hello, bonjour, 勉強…" autocomplete="off"></div>
+    <button class="p sw" id="go">Qidirish</button></div>
+  </div>
+  <div id="res"></div>
+</section>
+
+<section id="tutor" class="hid">
+  <div class="card">
+    <div class="msgs" id="msgs"></div>
+    <div class="row"><div style="flex:4"><textarea id="ci" rows="2" placeholder="Savol bering yoki tanlangan tilda yozing…"></textarea></div>
+    <button class="p sw" id="send">Yuborish</button></div>
+    <div class="row" style="margin-top:10px">
+      <button class="sw" data-q="Menga shu tilda oddiy suhbat boshlab ber va xatolarimni tuzat.">💬 Suhbat</button>
+      <button class="sw" data-q="Menga 5 ta yangi foydali so‘z o‘rgat, misollar bilan.">📚 5 ta so‘z</button>
+      <button class="sw" data-q="Menga qisqa grammatika mashqi ber (3 ta savol).">✏️ Mashq</button>
+      <button class="sw" id="clr">🗑 Tozalash</button>
+    </div>
+  </div>
+</section>
+
+<section id="mine" class="hid">
+  <div class="card" id="fcbox"></div>
+  <div id="list"></div>
+</section>
+
+<footer id="note">Natijalar sun’iy intellekt tomonidan yaratiladi — muhim holatlarda lug‘at yoki o‘qituvchi bilan tekshiring.</footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
